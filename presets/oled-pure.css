@@ -1,0 +1,15 @@
+/* ==========================================================================
+   JELLYFIN OBSIDIAN PRIDE — Preset: Pure OLED Black (#000000)
+   Disables the ambient aurora and uses true black surfaces for OLED panels.
+   Import AFTER theme.css in Jellyfin Dashboard -> General -> Branding -> Custom CSS
+   ========================================================================== */
+:root,
+:root[data-theme] {
+  --bg-void: #000000;
+  --bg-surface: #07080f;
+  --bg-elevated: #0e101c;
+  --bg-popover: #111322;
+  --bg-input: #05060b;
+  --ambient-aurora: none;
+  --jf-palette-background-paperChannel: 14 16 28;
+}

@@ -1,0 +1,10 @@
+/* ==========================================================================
+   JELLYFIN OBSIDIAN PRIDE — Add-on: Hide Library Folder Labels
+   Hides duplicate titles below Home screen library cards when using custom
+   cover artwork that already includes the library name (e.g. Films, Series).
+   Import AFTER theme.css in Jellyfin Dashboard -> General -> Branding -> Custom CSS
+   ========================================================================== */
+#homeTab .card[data-type="CollectionFolder"] .cardText,
+#indexPage .card[data-type="CollectionFolder"] .cardText {
+  display: none !important;
+}
