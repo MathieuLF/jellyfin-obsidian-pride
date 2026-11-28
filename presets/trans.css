@@ -1,0 +1,37 @@
+/* ==========================================================================
+   JELLYFIN OBSIDIAN PRIDE — Preset: Trans Pride
+   Import AFTER theme.css in Jellyfin Dashboard -> General -> Branding -> Custom CSS
+   ========================================================================== */
+:root,
+:root[data-theme] {
+  --primary-r: 91;
+  --primary-g: 206;
+  --primary-b: 250;
+  --accent-main: #5bcefa;
+  --accent-strong: #0369a1;
+  --accent-soft: #d6f3ff;
+  --accent-rose: #f5a9b8;
+  --focus-ring: #bfefff;
+  --pride-gradient: linear-gradient(
+    90deg,
+    #5bcefa 0%,
+    #f5a9b8 28%,
+    #ffffff 50%,
+    #f5a9b8 72%,
+    #5bcefa 100%
+  );
+  --pride-vertical: linear-gradient(
+    180deg,
+    #5bcefa 0%,
+    #f5a9b8 33%,
+    #ffffff 50%,
+    #f5a9b8 67%,
+    #5bcefa 100%
+  );
+  --pride-cta: linear-gradient(118deg, #0284c7 0%, #6366f1 52%, #db2777 100%);
+  --pride-cta-hover: linear-gradient(118deg, #0ea5e9 0%, #818cf8 52%, #ec4899 100%);
+  --ambient-aurora:
+    radial-gradient(ellipse 75% 55% at 8% 0%, rgba(91, 206, 250, 0.24) 0%, rgba(91, 206, 250, 0) 65%),
+    radial-gradient(ellipse 60% 50% at 92% 8%, rgba(245, 169, 184, 0.22) 0%, rgba(245, 169, 184, 0) 60%),
+    radial-gradient(ellipse 65% 55% at 50% 90%, rgba(91, 206, 250, 0.12) 0%, rgba(91, 206, 250, 0) 65%);
+}
