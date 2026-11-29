@@ -1,6 +1,6 @@
 /* ==========================================================================
    Jellyfin Obsidian Pride - Dark OLED theme for Jellyfin 12
-   Version: 2.2.0
+   Version: 2.2.1
    Author : MathieuLF (https://github.com/MathieuLF/jellyfin-obsidian-pride)
    License: MIT
 
@@ -17,7 +17,7 @@
    -------------------------------------------------------------------------- */
 :root,
 :root[data-theme] {
-  --obsidian-pride-version: "2.2.0";
+  --obsidian-pride-version: "2.2.1";
 
   /* Obsidian dark velvet surfaces & TV-safe translucent surface channels */
   --bg-void: #070811;
@@ -109,6 +109,7 @@
   --bar-radius: 16px;
   --library-columns: 3;
   --label-external-links: "Links:";
+  --label-tags: "Tags:";
 
   /* Native Jellyfin 12 MUI CssVarsProvider tokens (space-separated RGB channels) */
   --jf-card-borderRadius: var(--rounded-cards);
@@ -145,17 +146,20 @@
   --jf-palette-error-contrastText: #0b0914;
 }
 
-/* Automatic localized external links label based on Jellyfin <html lang> */
+/* Automatic localized detail labels based on Jellyfin <html lang> */
 :root:lang(fr) {
   --label-external-links: "Fiches & Liens :";
+  --label-tags: "Tags :";
 }
 
 :root:lang(es) {
   --label-external-links: "Enlaces:";
+  --label-tags: "Etiquetas:";
 }
 
 :root:lang(it) {
   --label-external-links: "Collegamenti:";
+  --label-tags: "Tag:";
 }
 
 @media (max-width: 639.98px) {
@@ -852,11 +856,20 @@ html.layout-desktop body:not(.dashboardDocument) #itemDetailPage .detailLogo:not
   display: block !important;
   left: 32.45vw !important;
   right: auto !important;
-  top: 5vh !important;
+  top: 76px !important;
+  top: max(76px, 8vh) !important;
   width: 32vw !important;
   max-width: 480px !important;
-  height: 14vh !important;
+  height: 12vh !important;
+  max-height: 140px !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
   background-position: left bottom !important;
+}
+
+/* Failsafe: never let any detail page rule override Jellyfin's .hide utility */
+body:not(.dashboardDocument) #itemDetailPage .hide {
+  display: none !important;
 }
 
 html.layout-desktop body:not(.dashboardDocument) #itemDetailPage .detailRibbon {
@@ -1009,15 +1022,30 @@ body:not(.dashboardDocument) div[data-role="controlgroup"] a.ui-btn-active {
   color: #ffffff !important;
 }
 
-/* Overview */
+/* Overview & "Show more" button aligned cleanly to the same 74ch measure */
 body:not(.dashboardDocument) #itemDetailPage .overview {
   color: var(--text-primary);
   line-height: 1.65;
   max-width: 74ch;
 }
 
-/* Technical Specs & Track Selection Panel — uniform row heights & alignments */
-body:not(.dashboardDocument) #itemDetailPage .trackSelections {
+body:not(.dashboardDocument) #itemDetailPage .overview-controls {
+  max-width: 74ch;
+  display: flex;
+  justify-content: flex-start;
+}
+
+body:not(.dashboardDocument) #itemDetailPage .overview-expand:not(.hide) {
+  margin-top: 0.35rem;
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+  color: var(--accent-soft) !important;
+  font-weight: 600;
+}
+
+/* Technical Specs & Track Selection Panel - uniform row heights & alignments
+   Always guard with :not(.hide) so hidden rows never show on Series/People pages */
+body:not(.dashboardDocument) #itemDetailPage .trackSelections:not(.hide) {
   background-color: rgba(var(--surface-rgb), 0.76) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 16px;
@@ -1031,8 +1059,8 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections {
   gap: 4px;
 }
 
-/* Each row (Version, Video, Audio, Subtitles) shares the exact same 42px height */
-body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer {
+/* Each visible row (Version, Video, Audio, Subtitles) shares the exact same 42px height */
+body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer:not(.hide) {
   display: flex !important;
   align-items: center;
   min-height: 42px;
@@ -1091,15 +1119,18 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer s
   box-shadow: 0 0 0 2.5px var(--focus-glow) !important;
 }
 
-/* Non-dropdown spec values (e.g. Video '1080p HEVC SDR' select[disabled]) */
+/* Non-dropdown spec values (e.g. Video '1080p HEVC SDR' select[disabled])
+   Force opacity: 1 so browsers do not wash out disabled <select> text */
 body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer select.detailTrackSelect[disabled] {
-  background-color: rgba(var(--surface-rgb), 0.55) !important;
+  background-color: rgba(var(--surface-rgb), 0.62) !important;
   border: 1px solid var(--border-subtle) !important;
   box-shadow: none !important;
   padding: 0 12px !important;
   height: 36px;
   line-height: 34px;
-  color: var(--accent-soft) !important;
+  opacity: 1 !important;
+  color: var(--text-primary) !important;
+  -webkit-text-fill-color: var(--text-primary);
   font-weight: 600;
   font-size: 0.88rem;
   cursor: default;
@@ -1123,17 +1154,17 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer s
   display: none !important;
 }
 
-/* External database and website link pill badges */
-body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks {
+/* External database and website link pill badges
+   Use item margins (not flex gap) so 0px text separators never add phantom offsets */
+body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks:not(.hide) {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
-  margin: 1.25rem 0 0.8rem;
+  margin: 1rem 0 0.8rem;
   font-size: 0 !important;
 }
 
-body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks::before {
+body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks:not(.hide)::before {
   content: var(--label-external-links);
   display: inline-flex;
   align-items: center;
@@ -1142,7 +1173,7 @@ body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks::before {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--text-muted);
-  margin-right: 4px;
+  margin: 4px 10px 4px 0;
 }
 
 body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks a.button-link {
@@ -1152,6 +1183,7 @@ body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks a.button-link {
   display: inline-flex !important;
   align-items: center;
   gap: 6px;
+  margin: 4px 8px 4px 0 !important;
   padding: 6px 14px;
   border-radius: 999px;
   background: var(--bg-elevated) !important;
@@ -1195,23 +1227,38 @@ body:not(.dashboardDocument) #itemDetailPage .itemExternalLinks a.button-link[hr
   box-shadow: 0 6px 20px rgba(59, 179, 74, 0.35);
 }
 
-/* Genres & tags as interactive pill badges */
-body:not(.dashboardDocument) #itemDetailPage .itemGenres,
-body:not(.dashboardDocument) #itemDetailPage .itemTags {
+/* Genres & tags as interactive pill badges (margin-based spacing avoids 0px text node shift) */
+body:not(.dashboardDocument) #itemDetailPage .itemGenres:empty {
+  display: none !important;
+}
+
+body:not(.dashboardDocument) #itemDetailPage .itemGenres:not(.hide),
+body:not(.dashboardDocument) #itemDetailPage .itemTags:not(.hide) {
   display: flex !important;
   flex-wrap: wrap;
   align-items: center;
-  gap: 6px 8px;
-  margin-top: 0.5rem;
+  margin-top: 0.65rem;
   margin-bottom: 0.5rem;
   font-size: 0 !important;
+}
+
+body:not(.dashboardDocument) #itemDetailPage .itemTags:not(.hide)::before {
+  content: var(--label-tags);
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  margin: 3px 10px 3px 0;
 }
 
 body:not(.dashboardDocument) #itemDetailPage .itemGenres .label,
 body:not(.dashboardDocument) #itemDetailPage .itemTags .label {
   font-size: 0.80rem !important;
   color: var(--text-muted);
-  margin-right: 4px;
+  margin: 3px 10px 3px 0;
 }
 
 body:not(.dashboardDocument) #itemDetailPage .itemGenres a,
@@ -1219,6 +1266,7 @@ body:not(.dashboardDocument) #itemDetailPage .itemTags a {
   display: inline-flex !important;
   font-size: 0.80rem !important;
   font-weight: 600;
+  margin: 3px 8px 3px 0 !important;
   padding: 4px 11px;
   border-radius: 999px;
   background: var(--bg-elevated) !important;
@@ -1236,14 +1284,14 @@ body:not(.dashboardDocument) #itemDetailPage .itemTags a:hover {
 }
 
 /* Production details */
-body:not(.dashboardDocument) #itemDetailPage .itemDetailsGroup {
+body:not(.dashboardDocument) #itemDetailPage .itemDetailsGroup:not(.hide) {
   margin-top: 1.5rem;
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-body:not(.dashboardDocument) #itemDetailPage .detailsGroupItem {
+body:not(.dashboardDocument) #itemDetailPage .detailsGroupItem:not(.hide) {
   display: flex;
   align-items: baseline;
   gap: 0.6rem;
