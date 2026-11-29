@@ -1,15 +1,27 @@
 /* ==========================================================================
-   JELLYFIN OBSIDIAN PRIDE — Preset: Pure OLED Black (#000000)
-   Disables the ambient aurora and uses true black surfaces for OLED panels.
+   Jellyfin Obsidian Pride v2.2.0 - Preset: Pure OLED Black (#000000)
+   Disables the ambient aurora and uses true black / neutral dark chrome
+   across headers, drawers, dialogs, and panels for maximum OLED contrast.
    Import AFTER theme.css in Jellyfin Dashboard -> General -> Branding -> Custom CSS
    ========================================================================== */
 :root,
 :root[data-theme] {
   --bg-void: #000000;
-  --bg-surface: #07080f;
-  --bg-elevated: #0e101c;
-  --bg-popover: #111322;
-  --bg-input: #05060b;
+  --bg-surface: #07080d;
+  --bg-elevated: #0d0f17;
+  --bg-popover: #10121c;
+  --bg-input: #05060a;
+  --surface-r: 10;
+  --surface-g: 11;
+  --surface-b: 18;
+  --border-subtle: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --toast-bg: #121420;
   --ambient-aurora: none;
-  --jf-palette-background-paperChannel: 14 16 28;
+  --header-gradient: linear-gradient(105deg, rgba(10, 11, 16, 0.96) 0%, rgba(6, 7, 11, 0.96) 100%);
+  --header-glass-gradient: linear-gradient(105deg, rgba(10, 11, 16, 0.84) 0%, rgba(6, 7, 11, 0.84) 100%);
+  --classic-header-gradient: linear-gradient(90deg, rgba(8, 9, 14, 0.98) 0%, rgba(5, 6, 10, 0.98) 100%);
+  --drawer-gradient: linear-gradient(180deg, #0b0c12 0%, #050609 100%);
+  --dialog-gradient: linear-gradient(180deg, #11131d 0%, #0a0b12 100%);
+  --skip-gradient: linear-gradient(120deg, rgba(14, 16, 24, 0.96), rgba(8, 9, 14, 0.96));
 }

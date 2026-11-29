@@ -1,9 +1,12 @@
 /* ==========================================================================
-   JELLYFIN OBSIDIAN PRIDE — Preset: Lesbian Pride
+   Jellyfin Obsidian Pride v2.2.0 - Preset: Lesbian Pride
    Import AFTER theme.css in Jellyfin Dashboard -> General -> Branding -> Custom CSS
    ========================================================================== */
 :root,
 :root[data-theme] {
+  --surface-r: 34;
+  --surface-g: 18;
+  --surface-b: 32;
   --primary-r: 255;
   --primary-g: 122;
   --primary-b: 162;
@@ -12,6 +15,29 @@
   --accent-soft: #ffd6e5;
   --accent-rose: #ff8c5a;
   --focus-ring: #ffc2d4;
+  --toast-bg: #36172a;
+  --header-gradient: linear-gradient(
+    105deg,
+    rgba(66, 26, 22, 0.95) 0%,
+    rgba(42, 19, 34, 0.95) 52%,
+    rgba(56, 16, 44, 0.95) 100%
+  );
+  --header-glass-gradient: linear-gradient(
+    105deg,
+    rgba(66, 26, 22, 0.84) 0%,
+    rgba(42, 19, 34, 0.84) 52%,
+    rgba(56, 16, 44, 0.84) 100%
+  );
+  --classic-header-gradient: linear-gradient(
+    90deg,
+    rgba(62, 24, 20, 0.96) 0%,
+    rgba(38, 18, 32, 0.96) 55%,
+    rgba(52, 15, 40, 0.96) 100%
+  );
+  --drawer-gradient: linear-gradient(180deg, #32181c 0%, #201220 50%, #261024 100%);
+  --dialog-gradient: linear-gradient(180deg, #2e1828 0%, #1d121e 100%);
+  --skip-gradient: linear-gradient(120deg, rgba(64, 26, 24, 0.95), rgba(54, 16, 42, 0.95));
+  --badge-count-gradient: linear-gradient(135deg, #c2410c 0%, #9d174d 100%);
   --pride-gradient: linear-gradient(
     90deg,
     #d52d00 0%,
@@ -28,8 +54,8 @@
     #d362a4 75%,
     #a30262 100%
   );
-  --pride-cta: linear-gradient(118deg, #c2410c 0%, #be185d 55%, #9d174d 100%);
-  --pride-cta-hover: linear-gradient(118deg, #ea580c 0%, #db2777 55%, #be185d 100%);
+  --pride-cta: linear-gradient(118deg, #a8370a 0%, #a81452 55%, #831140 100%);
+  --pride-cta-hover: linear-gradient(118deg, #c2410c 0%, #be185d 55%, #9d174d 100%);
   --ambient-aurora:
     radial-gradient(ellipse 75% 55% at 6% 0%, rgba(239, 118, 39, 0.24) 0%, rgba(239, 118, 39, 0) 65%),
     radial-gradient(ellipse 60% 50% at 94% 6%, rgba(211, 98, 164, 0.24) 0%, rgba(211, 98, 164, 0) 60%),

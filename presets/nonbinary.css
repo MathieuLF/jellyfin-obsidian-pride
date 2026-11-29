@@ -1,9 +1,12 @@
 /* ==========================================================================
-   JELLYFIN OBSIDIAN PRIDE — Preset: Non-Binary Pride
+   Jellyfin Obsidian Pride v2.2.0 - Preset: Non-Binary Pride
    Import AFTER theme.css in Jellyfin Dashboard -> General -> Branding -> Custom CSS
    ========================================================================== */
 :root,
 :root[data-theme] {
+  --surface-r: 22;
+  --surface-g: 19;
+  --surface-b: 34;
   --primary-r: 188;
   --primary-g: 132;
   --primary-b: 255;
@@ -12,6 +15,29 @@
   --accent-soft: #fff2b2;
   --accent-rose: #ffd84d;
   --focus-ring: #ffe680;
+  --toast-bg: #261d38;
+  --header-gradient: linear-gradient(
+    105deg,
+    rgba(50, 38, 22, 0.95) 0%,
+    rgba(28, 22, 42, 0.95) 50%,
+    rgba(42, 24, 64, 0.95) 100%
+  );
+  --header-glass-gradient: linear-gradient(
+    105deg,
+    rgba(50, 38, 22, 0.84) 0%,
+    rgba(28, 22, 42, 0.84) 50%,
+    rgba(42, 24, 64, 0.84) 100%
+  );
+  --classic-header-gradient: linear-gradient(
+    90deg,
+    rgba(46, 36, 22, 0.96) 0%,
+    rgba(25, 20, 38, 0.96) 55%,
+    rgba(38, 22, 58, 0.96) 100%
+  );
+  --drawer-gradient: linear-gradient(180deg, #251c36 0%, #151220 52%, #110f1a 100%);
+  --dialog-gradient: linear-gradient(180deg, #231b34 0%, #151222 100%);
+  --skip-gradient: linear-gradient(120deg, rgba(44, 28, 66, 0.95), rgba(22, 19, 32, 0.95));
+  --badge-count-gradient: linear-gradient(135deg, #7e3fd1 0%, #4c1d95 100%);
   --pride-gradient: linear-gradient(
     90deg,
     #fcf434 0%,

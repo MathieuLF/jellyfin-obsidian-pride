@@ -1,13 +1,12 @@
 <div align="center">
 
-# 🏳️‍🌈 Jellyfin Obsidian Pride
+# Jellyfin Obsidian Pride
 
-**A sleek, high-performance OLED dark theme with Progress Pride cinema accents for Jellyfin 12.**
+Dark OLED theme with Progress Pride accents for Jellyfin 12.
 
-[![Jellyfin 12 Compatible](https://img.shields.io/badge/Jellyfin-12.x%20Ready-00a4dc?style=for-the-badge&logo=jellyfin&logoColor=white)](https://jellyfin.org)
-[![Performance 60fps](https://img.shields.io/badge/Performance-60%20fps%20No--Jank-success?style=for-the-badge)](https://github.com/MathieuLF/jellyfin-obsidian-pride)
+[![Jellyfin 12](https://img.shields.io/badge/Jellyfin-12.x-00a4dc?style=for-the-badge&logo=jellyfin&logoColor=white)](https://jellyfin.org)
+[![CI](https://img.shields.io/github/actions/workflow/status/MathieuLF/jellyfin-obsidian-pride/ci.yml?branch=main&label=Audit%20CI&style=for-the-badge)](https://github.com/MathieuLF/jellyfin-obsidian-pride/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
-[![Zero External Dependencies](https://img.shields.io/badge/Privacy-100%25%20Offline%20Safe-blueviolet?style=for-the-badge)](#features)
 
 <br/>
 
@@ -17,50 +16,40 @@
 
 ---
 
-## ✨ Features
+## Features
 
-- **🖤 Obsidian Velvet Canvas (`#070811` → `#161a30`)**: Deep blacks tuned for OLED displays and cinema HDR contrast, with verified WCAG AA+/AAA typography (`#f7f4ff` primary, `#bcc3df` secondary, `#9da8cb` muted).
-- **🏳️‍🌈 Progress Pride Palette & Community Presets**: Sophisticated, queer-cinema editorial accents — plus 1-line optional presets (**Trans**, **Bi**, **Lesbian**, **Non-Binary**, and **Pure OLED `#000000`**).
-- **⚡ 60 FPS Butter-Smooth Scrolling**:
-  - **Zero `:has()` & zero universal `*` selectors**: Eliminates expensive DOM style recalculations over massive libraries (20,000+ items) and low-power TVs.
-  - **Zero GPU jank**: No `backdrop-filter` or blur on scrolling cards, progress bars, or Smart TV UI.
-  - **100% Offline & Private**: Zero external font calls (`@import`), zero remote tracking scripts, pure local CSS.
-- **📱 True Cross-Device Jellyfin App Matrix**:
-  - **Mobile Apps (`< 640px`, iOS / Android WebView)**: Full notch & safe-area inset support (`env(safe-area-inset-*)`), thumb-friendly ≥ 44px touch targets, responsive episode & track selection panels.
-  - **Tablet (iPads 768–1024px)**: Fixes title clipping and layout overflow bugs.
-  - **Desktop & Jellyfin Media Player**: Configurable library showcase (`--library-columns`), subtle fine-pointer hover lifts, and clean alignment.
-  - **Smart TV Apps (LG webOS, Samsung Tizen, Android TV, HTPC)**: High-visibility D-pad focus rings (`3.5px` + glowing halo) and strict legacy-WebView compatibility (isolated `:focus-visible`, physical fallbacks for `max()`/layout, RGB channel tokens with zero `color-mix()`).
-- **🎬 Full Jellyfin 12 UI Coverage**:
-  - **Cinema Detail View (`#itemDetailPage`)**: Clean `32.45vw` desktop alignment, `.hide`-safe ClearLogo & disabled-track handling, uniform `36px` tech specs panel, localized external link pill badges (**TMDB**, **IMDb**, **Trakt**, **TheTVDB**).
-  - **Video Player OSD**: Transparent shell protection, tactile Pride scrubber, Trickplay thumbnails, Skip Intro / Media Segments, Up Next, and crisp subtitle legibility.
-  - **Live TV / EPG, Music & SyncPlay**: Themed EPG guide with current-time indicator, Now Playing bar, synchronized lyrics highlights, and SyncPlay status accents.
+- **OLED dark palette** (`#070811` to `#161a30`) with WCAG AA+/AAA contrast on text, buttons, and badges.
+- **Progress Pride accents & presets**: purple/rose/cyan spectrum accents by default, plus optional 1-line presets for Trans, Bi, Lesbian, Non-Binary, and Pure OLED (`#000000`).
+- **Lightweight & offline**: pure CSS with zero external fonts, scripts, or `@import` calls; avoids `:has()`, `color-mix()`, and universal `*` selectors so large libraries stay smooth.
+- **Cross-device support**:
+  - **Mobile (iOS / Android WebView)**: notch & `safe-area-inset` handling, ≥ 44px touch targets, compact landscape video OSD, responsive track picker.
+  - **Desktop & Jellyfin Media Player**: configurable home library columns (`--library-columns`), subtle hover states, clean `32.45vw` detail page alignment.
+  - **Smart TV (LG webOS, Samsung Tizen, Android TV)**: high-contrast D-pad focus rings and fallbacks for older Chromium WebViews.
+- **Full Jellyfin 12 UI coverage**: Home, Item Detail (`#itemDetailPage`), Video OSD (scrubber, Trickplay, Skip Intro, Up Next, audio/subtitle sheets, subtitles), Search, Cast & Episodes, Live TV / EPG, Music / Lyrics, SyncPlay, and MUI 12 components.
 
 ---
 
-## 🚀 Quick Install (1 Click)
+## Install
 
-1. Open your **Jellyfin Dashboard** (`Admin` → `Dashboard`).
-2. Navigate to **General** → **Branding**.
-3. In the **Custom CSS code** textarea, add the minified build (recommended for fastest startup):
+1. Open **Admin → Dashboard → General → Branding**.
+2. Paste this line into **Custom CSS code**:
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/MathieuLF/jellyfin-obsidian-pride@main/theme.min.css");
 ```
 
-*(Prefer the readable source? Use `theme.css` instead of `theme.min.css`. Once tagged releases are published, pin `@v2` for automatic non-breaking updates.)*
+*(Use `theme.css` instead of `theme.min.css` if you prefer the unminified source. Once releases are tagged, you can pin `@v2`.)*
 
-4. Click **Save**, then hard-refresh your browser (`Ctrl + F5` or `Cmd + Shift + R`) or restart your Jellyfin app.
+3. Click **Save** and hard-refresh (`Ctrl + F5` / `Cmd + Shift + R`) or restart your Jellyfin app.
 
 > [!TIP]
-> **Alternative (100% Offline / Self-Hosted without CDN)**:
-> Copy the contents of [`theme.min.css`](theme.min.css) (or [`theme.css`](theme.css)) and paste it directly into the **Custom CSS code** box.
+> **Offline / self-hosted**: copy the contents of [`theme.min.css`](theme.min.css) directly into the **Custom CSS code** box instead of using jsDelivr.
 
 ---
 
-## 🎨 Presets, Add-ons & Customizations
+## Presets & Add-ons
 
-### Optional Pride & OLED Presets
-Import any preset **directly below** the main `@import` line:
+Add any preset or add-on **below** the main `@import`:
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/MathieuLF/jellyfin-obsidian-pride@main/theme.min.css");
@@ -69,36 +58,41 @@ Import any preset **directly below** the main `@import` line:
 
 | File | Description |
 | :--- | :--- |
-| [`presets/trans.css`](presets/trans.css) | Trans Pride sky blue, soft pink & white accents |
-| [`presets/bi.css`](presets/bi.css) | Bi Pride magenta, lavender & royal blue accents |
-| [`presets/lesbian.css`](presets/lesbian.css) | Lesbian Pride sunset coral, rose & plum accents |
-| [`presets/nonbinary.css`](presets/nonbinary.css) | Non-Binary Pride gold, white & amethyst accents |
-| [`presets/oled-pure.css`](presets/oled-pure.css) | True `#000000` OLED black canvas (disables ambient aurora) |
-| [`addons/hide-library-labels.css`](addons/hide-library-labels.css) | Hides duplicate text labels under custom library folder covers |
+| [`presets/trans.css`](presets/trans.css) | Trans Pride palette |
+| [`presets/bi.css`](presets/bi.css) | Bi Pride palette |
+| [`presets/lesbian.css`](presets/lesbian.css) | Lesbian Pride palette |
+| [`presets/nonbinary.css`](presets/nonbinary.css) | Non-Binary Pride palette |
+| [`presets/oled-pure.css`](presets/oled-pure.css) | True `#000000` OLED background and neutral dark panels (can be combined with any color preset) |
+| [`addons/hide-library-labels.css`](addons/hide-library-labels.css) | Hides text labels under home screen library covers |
 
-### CSS Variable Overrides
-Override any design token in `:root` below your `@import`. Update `--primary-r`, `--primary-g`, `--primary-b` alongside `--accent-main` so translucent tints also adapt on Smart TVs:
+---
+
+## Customization
+
+### CSS variables
+
+Override variables in `:root` below your `@import`. Keep `--primary-r/g/b` in sync with `--accent-main` so translucent tints also update on Smart TVs:
 
 ```css
 :root {
-  --primary-r: 183;               /* Primary RGB channels (TV-safe tints) */
+  --primary-r: 183;
   --primary-g: 124;
   --primary-b: 255;
-  --accent-main: #b77cff;         /* Main orchid purple accent */
-  --accent-strong: #8b47e6;       /* Darker accent for active pills & checks */
-  --accent-rose: #ff63a8;         /* Secondary rose-magenta / favorites */
-  --focus-ring: #f5c2ff;          /* Keyboard & Smart TV D-pad focus outline */
-  --library-columns: 3;           /* Home library columns on tablet/desktop (e.g. 3, 4, 5) */
-  --rounded-cards: 14px;          /* Poster & card corner radius */
-  --label-external-links: "Links:"; /* Auto-localized for FR/ES/IT, or set "" to hide */
+  --accent-main: #b77cff;
+  --accent-strong: #8b47e6;
+  --accent-rose: #ff63a8;
+  --focus-ring: #f5c2ff;
+  --library-columns: 3;            /* Home library columns on tablet/desktop */
+  --rounded-cards: 14px;
+  --label-external-links: "Links:"; /* Auto-switches for FR/ES/IT, or "" to hide */
 }
 ```
 
-### Custom Library Folder Covers
-To display custom full-bleed cover art on your Home screen library folders (*Films*, *Séries*, etc.), open the library in Jellyfin Web, copy its `topParentId` from the browser URL, and append this below `@import`:
+### Custom library folder covers
+
+Open a library in Jellyfin Web, copy its `topParentId` from the URL, and append:
 
 ```css
-/* Replace YOUR_ITEM_ID with the topParentId from your library URL */
 .card[data-id="YOUR_ITEM_ID"] .cardImageContainer {
   background-image: url("/Items/YOUR_ITEM_ID/Images/Primary") !important;
   background-size: cover !important;
@@ -110,35 +104,33 @@ To display custom full-bleed cover art on your Home screen library folders (*Fil
 }
 ```
 
-*(Tip: Combine with `addons/hide-library-labels.css` if your artwork already displays the library title.)*
+If your cover image already contains the library name, combine this with `addons/hide-library-labels.css`.
 
 ---
 
-## 📺 Client Compatibility
+## Client Compatibility
 
-| Client | Supported | Notes |
+| Client | Support | Notes |
 | :--- | :---: | :--- |
-| **Web Browsers** (Chrome, Firefox, Safari, Edge) | ✅ **100%** | Full support across desktop, tablet, and mobile. |
-| **Jellyfin Mobile App** (iOS / Android) | ✅ **100%** | Native WebView client automatically inherits custom CSS & safe areas. |
-| **Jellyfin Media Player** (Windows, macOS, Linux) | ✅ **100%** | Full support. |
-| **Smart TV Web Apps** (LG webOS, Samsung Tizen) | ✅ **100%** | Tested for legacy Chromium WebView safety, D-pad focus & 10-foot UI. |
-| *Swiftfin (Apple TV)* / *Roku* / *Android TV Native* | ❌ | Native OS clients do not render web Custom CSS. |
+| **Web browsers** (Chrome, Firefox, Safari, Edge) | Yes | Desktop, tablet, and mobile. |
+| **Jellyfin Mobile** (iOS / Android) | Yes | WebView client inherits Custom CSS and safe areas. |
+| **Jellyfin Media Player** (Windows, macOS, Linux) | Yes | Full support. |
+| **Smart TV Web Apps** (LG webOS, Samsung Tizen) | Yes | D-pad focus rings and older Chromium WebView fallbacks. |
+| *Swiftfin (Apple TV)* / *Roku* / *Android TV Native* | No | Native clients do not load web Custom CSS. |
 
 ---
 
-## 🛠️ Development & Verification
+## Development
 
-This repository requires **zero Node/npm dependencies**. After editing `theme.css`, run the built-in Python validator & minifier:
+No Node/npm tooling required. After editing `theme.css`, regenerate `theme.min.css` and run the checks with Python 3:
 
 ```bash
-python scripts/build_and_audit.py          # Audit CSS + rebuild theme.min.css
-python scripts/build_and_audit.py --check  # Verify all checks & minification (used by CI)
+python scripts/build_and_audit.py          # Audit CSS and rebuild theme.min.css
+python scripts/build_and_audit.py --check  # Verify checks and minification (CI)
 ```
 
 ---
 
-## 📄 License
+## License
 
-Distributed under the **MIT License**. See [`LICENSE`](LICENSE) for details.
-
-Developed with 💜 by [MathieuLF](https://github.com/MathieuLF).
+MIT. See [`LICENSE`](LICENSE).
