@@ -17,12 +17,16 @@
    -------------------------------------------------------------------------- */
 :root,
 :root[data-theme] {
-  /* Obsidian dark velvet surfaces */
+  /* Obsidian dark velvet surfaces & TV-safe translucent surface channels */
   --bg-void: #070811;
   --bg-surface: #101324;
   --bg-elevated: #161a30;
   --bg-popover: #191e37;
   --bg-input: #0b0e1d;
+  --surface-r: 18;
+  --surface-g: 22;
+  --surface-b: 44;
+  --surface-rgb: var(--surface-r), var(--surface-g), var(--surface-b);
 
   /* Typography (WCAG AAA on void & elevated surfaces) */
   --text-primary: #f7f4ff;
@@ -42,11 +46,37 @@
   --accent-gold: #ffbe55;
   --accent-emerald: #14b89a;
 
-  /* Ambient aurora & Pride gradients */
+  /* Adaptive chrome gradients & glows (automatically adapt across presets) */
   --ambient-aurora:
     radial-gradient(ellipse 75% 55% at 6% 0%, rgba(145, 52, 214, 0.30) 0%, rgba(145, 52, 214, 0) 65%),
     radial-gradient(ellipse 60% 50% at 94% 6%, rgba(224, 52, 138, 0.19) 0%, rgba(224, 52, 138, 0) 60%),
     radial-gradient(ellipse 65% 55% at 55% 88%, rgba(56, 138, 236, 0.13) 0%, rgba(56, 138, 236, 0) 65%);
+  --header-gradient: linear-gradient(
+    105deg,
+    rgba(46, 25, 68, 0.95) 0%,
+    rgba(24, 23, 46, 0.95) 50%,
+    rgba(19, 32, 54, 0.95) 100%
+  );
+  --header-glass-gradient: linear-gradient(
+    105deg,
+    rgba(46, 25, 68, 0.84) 0%,
+    rgba(24, 23, 46, 0.84) 50%,
+    rgba(19, 32, 54, 0.84) 100%
+  );
+  --classic-header-gradient: linear-gradient(
+    90deg,
+    rgba(42, 22, 62, 0.96) 0%,
+    rgba(20, 23, 43, 0.96) 55%,
+    rgba(17, 29, 50, 0.96) 100%
+  );
+  --drawer-gradient: linear-gradient(180deg, #1b1734 0%, #111426 48%, #0e1424 100%);
+  --dialog-gradient: linear-gradient(180deg, #1d1c3a 0%, #151930 100%);
+  --skip-gradient: linear-gradient(120deg, rgba(38, 24, 66, 0.95), rgba(22, 26, 52, 0.95));
+  --badge-count-gradient: linear-gradient(135deg, #8b47e6 0%, #c82373 100%);
+  --toast-bg: #24193f;
+  --cta-glow: rgba(var(--primary-rgb), 0.42);
+
+  /* Pride spectrum gradients */
   --pride-gradient: linear-gradient(
     90deg,
     #ff4d79 0%,
@@ -65,12 +95,12 @@
     #5bc8ff 76%,
     #c68aff 100%
   );
-  --pride-cta: linear-gradient(118deg, #d62985 0%, #9346f5 52%, #4768f2 100%);
-  --pride-cta-hover: linear-gradient(118deg, #ec3b99 0%, #a85eff 52%, #5d7eff 100%);
+  --pride-cta: linear-gradient(118deg, #c11f74 0%, #7d36e0 52%, #3757de 100%);
+  --pride-cta-hover: linear-gradient(118deg, #d62985 0%, #8f42f0 52%, #4768f2 100%);
 
   /* Borders, focus rings, layout & i18n tokens */
-  --border-subtle: rgba(214, 184, 255, 0.14);
-  --border-strong: rgba(226, 182, 255, 0.32);
+  --border-subtle: rgba(var(--primary-rgb), 0.16);
+  --border-strong: rgba(var(--primary-rgb), 0.34);
   --focus-ring: #f5c2ff;
   --focus-glow: rgba(var(--primary-rgb), 0.42);
   --rounded-cards: 14px;
@@ -89,9 +119,9 @@
   --jf-palette-background-default: var(--bg-void);
   --jf-palette-background-defaultImage: none;
   --jf-palette-background-paper: var(--bg-elevated);
-  --jf-palette-background-paperChannel: 22 26 48;
+  --jf-palette-background-paperChannel: var(--surface-r) var(--surface-g) var(--surface-b);
   --jf-palette-AppBar-defaultBg: var(--bg-elevated);
-  --jf-palette-AppBar-transparentBg: rgba(11, 13, 26, 0.76);
+  --jf-palette-AppBar-transparentBg: rgba(var(--surface-rgb), 0.78);
   --jf-palette-AppBar-gradient: none;
   --jf-palette-text-primary: var(--text-primary);
   --jf-palette-text-secondary: var(--text-secondary);
@@ -100,13 +130,13 @@
   --jf-palette-action-hover: rgba(var(--primary-rgb), 0.15);
   --jf-palette-action-focus: rgba(var(--primary-rgb), 0.24);
   --jf-palette-action-selectedOpacity: 0.2;
-  --jf-palette-Button-inheritContainedBg: #1b203b;
-  --jf-palette-Button-inheritContainedHoverBg: #2c2454;
+  --jf-palette-Button-inheritContainedBg: var(--bg-elevated);
+  --jf-palette-Button-inheritContainedHoverBg: var(--bg-popover);
   --jf-palette-FilledInput-bg: var(--bg-input);
-  --jf-palette-FilledInput-borderColor: rgba(206, 174, 255, 0.28);
-  --jf-palette-Alert-infoFilledBg: #271c47;
+  --jf-palette-FilledInput-borderColor: var(--border-strong);
+  --jf-palette-Alert-infoFilledBg: var(--toast-bg);
   --jf-palette-Alert-infoFilledColor: var(--text-primary);
-  --jf-palette-SnackbarContent-bg: #241940;
+  --jf-palette-SnackbarContent-bg: var(--toast-bg);
   --jf-palette-SnackbarContent-color: #ffffff;
   --jf-palette-error-main: #ff4d79;
   --jf-palette-error-light: #ff7aa2;
@@ -150,6 +180,11 @@ body:not(.dashboardDocument) {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+body:not(.dashboardDocument) ::selection {
+  background-color: rgba(var(--primary-rgb), 0.38);
+  color: #ffffff;
 }
 
 /* Targeted scrollbars (avoids universal * style overhead on large libraries) */
@@ -228,12 +263,7 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root {
   width: auto;
   border-radius: var(--bar-radius) !important;
   background-color: var(--bg-elevated) !important;
-  background-image: linear-gradient(
-    105deg,
-    rgba(46, 25, 68, 0.95) 0%,
-    rgba(24, 23, 46, 0.95) 50%,
-    rgba(19, 32, 54, 0.95) 100%
-  ) !important;
+  background-image: var(--header-gradient) !important;
   border: 1px solid var(--border-strong) !important;
   box-shadow:
     0 10px 28px rgba(0, 0, 0, 0.42),
@@ -245,12 +275,7 @@ body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root {
 @media (min-width: 768px) {
   @supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
     html:not(.layout-tv) body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root {
-      background-image: linear-gradient(
-        105deg,
-        rgba(46, 25, 68, 0.84) 0%,
-        rgba(24, 23, 46, 0.84) 50%,
-        rgba(19, 32, 54, 0.84) 100%
-      ) !important;
+      background-image: var(--header-glass-gradient) !important;
       -webkit-backdrop-filter: blur(12px) saturate(1.25);
       backdrop-filter: blur(12px) saturate(1.25);
     }
@@ -287,7 +312,7 @@ body:not(.dashboardDocument) .MuiAppBar-root > .MuiToolbar-root ~ .MuiToolbar-ro
   border-top: 1px solid var(--border-subtle);
 }
 
-/* Toolbar buttons */
+/* Toolbar buttons & user avatar */
 body:not(.dashboardDocument) .MuiToolbar-root .MuiIconButton-root,
 body:not(.dashboardDocument) .MuiToolbar-root .headerButton {
   color: var(--text-primary) !important;
@@ -295,6 +320,11 @@ body:not(.dashboardDocument) .MuiToolbar-root .headerButton {
   min-height: 44px;
   border-radius: 999px;
   transition: background-color 150ms ease, color 150ms ease;
+}
+
+body:not(.dashboardDocument) .headerUserButtonRound {
+  box-shadow: inset 0 0 0 1.5px var(--border-strong);
+  transition: box-shadow 150ms ease, transform 150ms ease;
 }
 
 body:not(.dashboardDocument) .MuiToolbar-root .MuiButton-root {
@@ -335,12 +365,7 @@ body:not(.dashboardDocument) .skinHeader {
 
 body:not(.dashboardDocument) .skinHeader-withBackground:not(.semiTransparent) {
   background-color: var(--bg-surface) !important;
-  background-image: linear-gradient(
-    90deg,
-    rgba(42, 22, 62, 0.96) 0%,
-    rgba(20, 23, 43, 0.96) 55%,
-    rgba(17, 29, 50, 0.96) 100%
-  ) !important;
+  background-image: var(--classic-header-gradient) !important;
   border-bottom: 1px solid var(--border-subtle);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
 }
@@ -363,7 +388,7 @@ html.layout-tv body:not(.dashboardDocument) .skinHeader.semiTransparent {
   background-image: none !important;
 }
 
-/* Classic tabs */
+/* Classic tabs & MUI tabs */
 body:not(.dashboardDocument) .emby-tab-button {
   min-height: 38px;
   padding: 0 14px !important;
@@ -387,6 +412,12 @@ body:not(.dashboardDocument) .emby-tab-button-active {
 
 body:not(.dashboardDocument) .emby-tab-button-active > .emby-button-foreground {
   color: #ffffff !important;
+}
+
+body:not(.dashboardDocument) .MuiTabs-indicator {
+  background: var(--pride-gradient) !important;
+  height: 3px;
+  border-radius: 999px;
 }
 
 /* Page top margins clearing the floating app bar */
@@ -441,7 +472,7 @@ body:not(.dashboardDocument) #homeTab .padded-right {
 body:not(.dashboardDocument) .MuiDrawer-paper.MuiDrawer-paper,
 body:not(.dashboardDocument) .mainDrawer {
   background-color: var(--bg-surface) !important;
-  background-image: linear-gradient(180deg, #1b1734 0%, #111426 48%, #0e1424 100%) !important;
+  background-image: var(--drawer-gradient) !important;
   border-right: 1px solid var(--border-subtle) !important;
   border-radius: 0 20px 20px 0 !important;
   padding-top: env(safe-area-inset-top, 0px);
@@ -469,8 +500,8 @@ body:not(.dashboardDocument) .mainDrawer .navMenuOption-selected {
   background-color: rgba(var(--primary-rgb), 0.24) !important;
   background-image: linear-gradient(
     90deg,
-    rgba(var(--primary-rgb), 0.32),
-    rgba(84, 114, 240, 0.16)
+    rgba(var(--primary-rgb), 0.30),
+    rgba(var(--primary-rgb), 0.10)
   ) !important;
   color: #ffffff !important;
   font-weight: 600;
@@ -507,12 +538,14 @@ body:not(.dashboardDocument) .sectionTitle::before {
   background-position: center !important;
 }
 
-/* Configurable library showcase columns on tablet / desktop (default: 3) */
+/* Configurable library showcase columns on tablet / desktop (default: 3)
+   min-width: 180px protects narrow tablets when --library-columns is 4 or 5 */
 @media (min-width: 640px) {
   #homeTab .card[data-type="CollectionFolder"],
   #indexPage .card[data-type="CollectionFolder"] {
     width: 33.333333% !important;
     width: calc(100% / var(--library-columns, 3)) !important;
+    min-width: 180px;
     max-width: none !important;
     flex-shrink: 0;
   }
@@ -535,7 +568,7 @@ body:not(.dashboardDocument) .sectionTitle::before {
 }
 
 /* --------------------------------------------------------------------------
-   6. CARDS, POSTERS, BADGES & PROGRESS BARS (60 FPS NO JANK)
+   6. CARDS, POSTERS, CAST, BADGES & PROGRESS BARS (60 FPS NO JANK)
    -------------------------------------------------------------------------- */
 body:not(.dashboardDocument) .card,
 body:not(.dashboardDocument) .cardBox,
@@ -576,6 +609,17 @@ body:not(.dashboardDocument) .cardImageContainer {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 
+/* Cast & people portrait framing: keep faces centered near top instead of cropped */
+body:not(.dashboardDocument) .personCard .cardImageContainer,
+body:not(.dashboardDocument) #castCollapsible .cardImageContainer {
+  background-position: center 20% !important;
+}
+
+body:not(.dashboardDocument) .personCard .cardImageContainer img,
+body:not(.dashboardDocument) #castCollapsible .cardImageContainer img {
+  object-position: center 20%;
+}
+
 /* Default card fallback gradients */
 body:not(.dashboardDocument) .defaultCardBackground1 { background: linear-gradient(135deg, #321b52, #181a38) !important; }
 body:not(.dashboardDocument) .defaultCardBackground2 { background: linear-gradient(135deg, #4b1d48, #1c1a3a) !important; }
@@ -606,21 +650,22 @@ body:not(.dashboardDocument) .fieldDescription {
 
 /* Card hover scrim and FAB */
 body:not(.dashboardDocument) .cardOverlayContainer {
-  background: linear-gradient(180deg, rgba(10, 11, 22, 0.18) 0%, rgba(10, 11, 22, 0.68) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.68) 100%);
 }
 
 body:not(.dashboardDocument) .cardOverlayFab-primary {
   background: var(--pride-cta) !important;
   color: #ffffff !important;
   border-radius: 999px !important;
-  box-shadow: 0 6px 20px rgba(182, 48, 158, 0.48) !important;
+  box-shadow: 0 6px 20px var(--cta-glow) !important;
 }
 
-/* Progress bar */
+/* Progress bar (subtle top hairline preserves contrast over bright posters) */
 body:not(.dashboardDocument) .itemProgressBar {
   height: 5px !important;
-  background-color: rgba(7, 8, 17, 0.86) !important;
+  background-color: rgba(7, 8, 17, 0.88) !important;
   border-radius: 0 0 var(--rounded-cards) var(--rounded-cards);
+  box-shadow: 0 -1px 0 rgba(0, 0, 0, 0.55);
   overflow: hidden;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
@@ -635,7 +680,7 @@ body:not(.dashboardDocument) .itemProgressBarForeground {
 body:not(.dashboardDocument) .countIndicator,
 body:not(.dashboardDocument) .mediaSourceIndicator {
   background-color: var(--accent-strong) !important;
-  background-image: linear-gradient(135deg, var(--accent-strong) 0%, #db2777 100%) !important;
+  background-image: var(--badge-count-gradient) !important;
   color: #ffffff !important;
   font-weight: 700 !important;
   border: 1.5px solid rgba(255, 255, 255, 0.28);
@@ -662,11 +707,11 @@ body:not(.dashboardDocument) .emby-checkbox:checked + span + .checkboxOutline.mu
 }
 
 /* --------------------------------------------------------------------------
-   7. LIBRARY GRIDS, A-Z PICKER (alphaPicker) & LISTS
+   7. LIBRARY GRIDS, A-Z PICKER (alphaPicker), SEARCH & EPISODE LISTS
    -------------------------------------------------------------------------- */
 body:not(.dashboardDocument) .alphaPickerRow-vertical {
   background-color: var(--bg-surface);
-  background-color: rgba(16, 19, 36, 0.90);
+  background-color: rgba(var(--surface-rgb), 0.90);
   border: 1px solid var(--border-subtle);
   border-radius: 999px;
   padding: 5px 2px;
@@ -691,9 +736,32 @@ body:not(.dashboardDocument) .alphaPickerButton-tv:focus {
   color: #ffffff !important;
 }
 
+/* Search bar & suggestions */
+body:not(.dashboardDocument) .searchfields-txtSearch {
+  background-color: var(--bg-input) !important;
+  border: 1.5px solid var(--border-strong) !important;
+  border-radius: 14px !important;
+  color: var(--text-primary) !important;
+  padding: 0.72em 1em !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+body:not(.dashboardDocument) .searchfields-txtSearch:focus {
+  border-color: var(--focus-ring) !important;
+  box-shadow: 0 0 0 3px var(--focus-glow), 0 10px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+body:not(.dashboardDocument) .searchSuggestionsList {
+  background-color: var(--bg-surface);
+  background-color: rgba(var(--surface-rgb), 0.88);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--rounded-cards);
+  padding: 0.5rem;
+}
+
 /* List view and episode rows */
 body:not(.dashboardDocument) .paperList {
-  background-color: rgba(20, 24, 45, 0.78) !important;
+  background-color: rgba(var(--surface-rgb), 0.78) !important;
   border: 1px solid var(--border-subtle);
   border-radius: var(--rounded-cards) !important;
   padding: 4px;
@@ -705,17 +773,33 @@ body:not(.dashboardDocument) .listItem {
 }
 
 body:not(.dashboardDocument) .listItem-border {
-  border-color: rgba(214, 184, 255, 0.09) !important;
+  border-color: var(--border-subtle) !important;
 }
 
 body:not(.dashboardDocument) #childrenContent .listItem {
-  background-color: rgba(19, 23, 44, 0.72);
+  background-color: rgba(var(--surface-rgb), 0.72);
   border: 1px solid var(--border-subtle);
   border-radius: 14px !important;
   margin-bottom: 0.6rem;
   margin-left: 0 !important;
   margin-right: 0 !important;
   padding: 0.75rem !important;
+}
+
+body:not(.dashboardDocument) #childrenContent .listItemImage-large {
+  border-radius: 10px !important;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 639.98px) {
+  body:not(.dashboardDocument) #childrenContent .listItem {
+    padding: 0.6rem !important;
+  }
+
+  body:not(.dashboardDocument) #childrenContent .listItemImage-large {
+    border-radius: 8px !important;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -744,9 +828,9 @@ body:not(.dashboardDocument) #itemDetailPage .itemBackdrop::after {
 
 body:not(.dashboardDocument) #itemDetailPage .detailRibbon {
   background-color: var(--bg-surface);
-  background-color: rgba(16, 19, 36, 0.86);
+  background-color: rgba(var(--surface-rgb), 0.86);
   border-top: 1px solid var(--border-subtle);
-  border-bottom: 1px solid rgba(214, 184, 255, 0.10);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 /* Desktop alignment fix: cancels the 25vw float footprint so detailRibbon
@@ -795,10 +879,10 @@ body:not(.dashboardDocument) #itemDetailPage .detailImageContainer .cardImageCon
 body:not(.dashboardDocument) #itemDetailPage .detailImageContainer .cardScalable {
   box-shadow:
     0 18px 42px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(235, 198, 255, 0.18) !important;
+    0 0 0 1px var(--border-subtle) !important;
 }
 
-/* Title wrapping */
+/* Title wrapping (3 lines max on desktop prevents premature clipping of long titles) */
 body:not(.dashboardDocument) #itemDetailPage .nameContainer {
   flex-wrap: wrap;
   min-width: 0;
@@ -816,7 +900,7 @@ body:not(.dashboardDocument) #itemDetailPage .itemName {
 
 html.layout-desktop body:not(.dashboardDocument) #itemDetailPage .itemName {
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -870,14 +954,14 @@ body:not(.dashboardDocument) .MuiButton-containedPrimary {
   background-color: var(--accent-strong) !important;
   background-image: var(--pride-cta) !important;
   color: #ffffff !important;
-  border: 1px solid rgba(255, 224, 255, 0.28) !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
   border-radius: 999px !important;
   min-width: 48px;
   min-height: 48px;
   padding: 0 1rem !important;
   font-weight: 700 !important;
   letter-spacing: 0.015em;
-  box-shadow: 0 6px 22px rgba(186, 48, 158, 0.36) !important;
+  box-shadow: 0 6px 22px var(--cta-glow) !important;
   transition: transform 150ms ease, box-shadow 150ms ease;
 }
 
@@ -890,7 +974,7 @@ body:not(.dashboardDocument) .mainDetailButtons .btnPlay span {
 /* Secondary circular buttons */
 body:not(.dashboardDocument) .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume),
 body:not(.dashboardDocument) .mainDetailButtons .paper-icon-button-light:not(.btnPlay):not(.btnResume) {
-  background-color: rgba(24, 29, 54, 0.88) !important;
+  background-color: rgba(var(--surface-rgb), 0.88) !important;
   border: 1px solid var(--border-subtle) !important;
   color: var(--text-primary) !important;
   min-width: 46px;
@@ -931,7 +1015,7 @@ body:not(.dashboardDocument) #itemDetailPage .overview {
 
 /* Technical Specs & Track Selection Panel — uniform row heights & alignments */
 body:not(.dashboardDocument) #itemDetailPage .trackSelections {
-  background-color: rgba(18, 22, 44, 0.72) !important;
+  background-color: rgba(var(--surface-rgb), 0.76) !important;
   border: 1px solid var(--border-subtle) !important;
   border-radius: 16px;
   padding: 10px 16px;
@@ -951,7 +1035,7 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer {
   min-height: 42px;
   margin: 0 !important;
   padding: 3px 0;
-  border-bottom: 1px solid rgba(214, 184, 255, 0.08);
+  border-bottom: 1px solid var(--border-subtle);
   position: relative;
   box-sizing: border-box;
 }
@@ -988,7 +1072,7 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer s
   font-weight: 500;
   color: var(--text-primary) !important;
   background-color: var(--bg-input) !important;
-  border: 1px solid rgba(206, 174, 255, 0.25) !important;
+  border: 1px solid var(--border-strong) !important;
   padding: 0 34px 0 12px !important;
   cursor: pointer;
   transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
@@ -996,7 +1080,7 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer s
 
 body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer select.detailTrackSelect:hover {
   background-color: var(--bg-elevated) !important;
-  border-color: var(--border-strong) !important;
+  border-color: var(--focus-ring) !important;
 }
 
 body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer select.detailTrackSelect:focus {
@@ -1006,7 +1090,7 @@ body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer s
 
 /* Non-dropdown spec values (e.g. Video '1080p HEVC SDR' select[disabled]) */
 body:not(.dashboardDocument) #itemDetailPage .trackSelections .selectContainer select.detailTrackSelect[disabled] {
-  background-color: rgba(14, 17, 34, 0.55) !important;
+  background-color: rgba(var(--surface-rgb), 0.55) !important;
   border: 1px solid var(--border-subtle) !important;
   box-shadow: none !important;
   padding: 0 12px !important;
@@ -1221,6 +1305,17 @@ body:not(.dashboardDocument) .videoOsdBottom {
   padding-right: max(env(safe-area-inset-right, 0px), 0.75rem);
 }
 
+body:not(.dashboardDocument) .osdTitle {
+  color: #ffffff !important;
+  font-weight: 700;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+body:not(.dashboardDocument) .osdPoster-img {
+  border-radius: 10px !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.70);
+}
+
 /* Subtle cinema legibility shadow for plain-text HTML subtitles */
 body:not(.dashboardDocument) .videoSubtitles {
   text-shadow: 0 2px 6px rgba(0, 0, 0, 0.92), 0 0 2px rgba(0, 0, 0, 0.95);
@@ -1235,7 +1330,7 @@ body:not(.dashboardDocument) .mdl-slider-background-flex {
 }
 
 body:not(.dashboardDocument) .mdl-slider-background-upper {
-  background-color: rgba(226, 188, 255, 0.36) !important;
+  background-color: rgba(var(--primary-rgb), 0.36) !important;
   border-radius: 999px;
 }
 
@@ -1321,7 +1416,7 @@ body:not(.dashboardDocument) .skip-button,
 body:not(.dashboardDocument) #skipIntro .btnSkipIntro,
 body:not(.dashboardDocument) #skipIntro .emby-button {
   background-color: var(--bg-elevated) !important;
-  background-image: linear-gradient(120deg, rgba(38, 24, 66, 0.95), rgba(22, 26, 52, 0.95)) !important;
+  background-image: var(--skip-gradient) !important;
   color: #ffffff !important;
   border: 1.5px solid var(--border-strong) !important;
   border-radius: 999px !important;
@@ -1370,11 +1465,29 @@ body:not(.dashboardDocument) .skip-button.skip-button-hidden {
   }
 }
 
+/* Compact phone landscape video OSD so controls never crowd the frame */
+@media (max-height: 500px) and (orientation: landscape) {
+  body:not(.dashboardDocument) .videoOsdBottom {
+    padding-bottom: 0.75rem;
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), 0.75rem);
+  }
+
+  body:not(.dashboardDocument) .skip-button-container {
+    bottom: 4.5rem !important;
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  body:not(.dashboardDocument) .skip-button {
+    padding: 8px 16px !important;
+    font-size: 0.92rem !important;
+  }
+}
+
 /* Up Next dialog */
 body:not(.dashboardDocument) .upNextContainer,
 body:not(.dashboardDocument) .upNextDialog {
   background-color: var(--bg-elevated) !important;
-  background-color: rgba(18, 22, 43, 0.96) !important;
+  background-color: rgba(var(--surface-rgb), 0.96) !important;
   border: 1px solid var(--border-strong) !important;
   border-radius: 18px !important;
   box-shadow: 0 16px 42px rgba(0, 0, 0, 0.70) !important;
@@ -1384,7 +1497,7 @@ body:not(.dashboardDocument) .upNextDialog {
 /* Volume OSD & audio footer */
 body:not(.dashboardDocument) .iconOsd,
 body:not(.dashboardDocument) .volumeOsd {
-  background-color: rgba(18, 21, 40, 0.92) !important;
+  background-color: rgba(var(--surface-rgb), 0.92) !important;
   border: 1px solid var(--border-strong);
   border-radius: 16px !important;
 }
@@ -1491,7 +1604,7 @@ body:not(.dashboardDocument) #loginPage .manualLoginForm,
 body:not(.dashboardDocument) #loginPage .visualLoginForm {
   position: relative;
   background-color: var(--bg-surface);
-  background-color: rgba(18, 21, 41, 0.92);
+  background-color: rgba(var(--surface-rgb), 0.92);
   border: 1px solid var(--border-strong);
   border-radius: 22px;
   padding: 2rem 1.75rem 1.75rem;
@@ -1526,13 +1639,13 @@ body:not(.dashboardDocument) #loginPage .visualLoginForm::before {
 }
 
 /* --------------------------------------------------------------------------
-   12. SEARCH, FORMS, MENUS, DIALOGS, TOASTS & SPINNERS
+   12. FORMS, MENUS, ACTION SHEETS, DIALOGS, MUI 12 COMPONENTS & SPINNERS
    -------------------------------------------------------------------------- */
 body:not(.dashboardDocument) .emby-input,
 body:not(.dashboardDocument) .emby-textarea,
 body:not(.dashboardDocument) .emby-select-withcolor {
   background-color: var(--bg-input) !important;
-  border: 1.5px solid rgba(196, 168, 255, 0.26) !important;
+  border: 1.5px solid var(--border-strong) !important;
   color: var(--text-primary) !important;
   border-radius: 11px !important;
   padding: 0.62em 0.85em;
@@ -1554,20 +1667,63 @@ body:not(.dashboardDocument) .MuiFilledInput-root {
   color: var(--text-primary) !important;
 }
 
-/* Checkboxes */
+/* Checkboxes & MUI Switches */
 body:not(.dashboardDocument) .emby-checkbox:checked + span + .checkboxOutline {
   background-color: var(--accent-strong) !important;
   border-color: var(--accent-main) !important;
 }
 
-/* Menus, Popovers, Accordions & Dialogs */
+body:not(.dashboardDocument) .MuiSwitch-switchBase.Mui-checked {
+  color: var(--accent-main) !important;
+}
+
+body:not(.dashboardDocument) .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
+  background-color: rgba(var(--primary-rgb), 0.55) !important;
+}
+
+/* MUI Chips, Skeletons, Alerts & Progress (Jellyfin 12 React views) */
+body:not(.dashboardDocument) .MuiChip-root {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+body:not(.dashboardDocument) .MuiChip-filled:not(.MuiChip-colorPrimary):not(.MuiChip-colorSecondary):not(.MuiChip-colorError) {
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+}
+
+body:not(.dashboardDocument) .MuiSkeleton-root {
+  background-color: rgba(var(--primary-rgb), 0.10) !important;
+}
+
+body:not(.dashboardDocument) .MuiLinearProgress-root {
+  background-color: rgba(var(--primary-rgb), 0.16) !important;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+body:not(.dashboardDocument) .MuiLinearProgress-bar {
+  background-image: var(--pride-gradient) !important;
+}
+
+body:not(.dashboardDocument) .MuiCircularProgress-root {
+  color: var(--accent-main) !important;
+}
+
+body:not(.dashboardDocument) .MuiAlert-root {
+  border-radius: 12px;
+  border: 1px solid var(--border-subtle);
+}
+
+/* Menus, Popovers, Action Sheets, Accordions & Dialogs */
 body:not(.dashboardDocument) .MuiMenu-paper,
 body:not(.dashboardDocument) .MuiPopover-paper,
 body:not(.dashboardDocument) .MuiDialog-paper,
 body:not(.dashboardDocument) .dialog,
 body:not(.dashboardDocument) .actionSheetScroller {
   background-color: var(--bg-popover) !important;
-  background-image: linear-gradient(180deg, #1d1c3a 0%, #151930 100%) !important;
+  background-image: var(--dialog-gradient) !important;
   color: var(--text-primary) !important;
   border: 1px solid var(--border-strong) !important;
   border-radius: 16px !important;
@@ -1576,9 +1732,20 @@ body:not(.dashboardDocument) .actionSheetScroller {
   -webkit-backdrop-filter: none !important;
 }
 
+body:not(.dashboardDocument) .actionSheetMenuItem {
+  border-radius: 10px !important;
+  margin: 2px 6px;
+  min-height: 44px;
+  transition: background-color 130ms ease, color 130ms ease;
+}
+
+body:not(.dashboardDocument) .actionSheetMenuItem .listItemIcon {
+  color: var(--accent-soft);
+}
+
 body:not(.dashboardDocument) .formDialogHeader:not(.formDialogHeader-clear),
 body:not(.dashboardDocument) .formDialogFooter:not(.formDialogFooter-clear) {
-  background-color: rgba(14, 17, 33, 0.65) !important;
+  background-color: rgba(var(--surface-rgb), 0.72) !important;
   border-color: var(--border-subtle) !important;
 }
 
@@ -1609,7 +1776,7 @@ body:not(.dashboardDocument) .MuiMenu-paper .MuiMenuItem-root.Mui-selected {
 body:not(.dashboardDocument) .MuiTooltip-tooltip,
 body:not(.dashboardDocument) .toast,
 body:not(.dashboardDocument) .toastVisible {
-  background-color: #24193f !important;
+  background-color: var(--toast-bg) !important;
   color: #ffffff !important;
   border: 1px solid var(--border-strong) !important;
   border-radius: 12px !important;
@@ -1617,7 +1784,7 @@ body:not(.dashboardDocument) .toastVisible {
 }
 
 body:not(.dashboardDocument) .infoBanner {
-  background-color: #231a40 !important;
+  background-color: var(--toast-bg) !important;
   border: 1px solid var(--border-strong);
   border-radius: 12px !important;
   color: var(--text-primary) !important;
@@ -1638,12 +1805,17 @@ body:not(.dashboardDocument) .mdl-spinner__layer-4 { border-color: var(--accent-
   body:not(.dashboardDocument) .card:hover .cardScalable {
     transform: translateY(-3px);
     box-shadow:
-      0 14px 30px rgba(6, 4, 18, 0.62),
+      0 14px 30px rgba(0, 0, 0, 0.62),
       0 0 18px rgba(var(--primary-rgb), 0.24) !important;
   }
 
   body:not(.dashboardDocument) .card:hover .cardImageContainer {
     box-shadow: inset 0 0 0 2px var(--focus-ring);
+  }
+
+  body:not(.dashboardDocument) .headerUserButtonRound:hover {
+    box-shadow: 0 0 0 2px var(--focus-ring);
+    transform: scale(1.04);
   }
 
   body:not(.dashboardDocument) .mainDetailButtons .btnPlay:hover,
@@ -1652,7 +1824,7 @@ body:not(.dashboardDocument) .mdl-spinner__layer-4 { border-color: var(--accent-
   body:not(.dashboardDocument) .MuiButton-containedPrimary:hover {
     background-image: var(--pride-cta-hover) !important;
     transform: translateY(-1px);
-    box-shadow: 0 8px 26px rgba(206, 58, 172, 0.48) !important;
+    box-shadow: 0 8px 26px var(--cta-glow) !important;
   }
 
   body:not(.dashboardDocument) .mainDetailButtons .detailButton:not(.btnPlay):not(.btnResume):hover,
@@ -1672,6 +1844,7 @@ body:not(.dashboardDocument) .mdl-spinner__layer-4 { border-color: var(--accent-
   body:not(.dashboardDocument) .MuiDrawer-paper .MuiListItemButton-root:hover:not(.Mui-selected),
   body:not(.dashboardDocument) .mainDrawer .navMenuOption:hover:not(.navMenuOption-selected),
   body:not(.dashboardDocument) .listItem:hover,
+  body:not(.dashboardDocument) .actionSheetMenuItem:hover,
   body:not(.dashboardDocument) .programCell:hover {
     background-color: rgba(var(--primary-rgb), 0.16) !important;
   }
@@ -1764,6 +1937,7 @@ html.layout-tv body:not(.dashboardDocument) .card:focus .cardText:not(.cardText-
 html.layout-tv body:not(.dashboardDocument) button:focus,
 html.layout-tv body:not(.dashboardDocument) a:focus,
 html.layout-tv body:not(.dashboardDocument) .listItem:focus,
+html.layout-tv body:not(.dashboardDocument) .actionSheetMenuItem:focus,
 html.layout-tv body:not(.dashboardDocument) .emby-button:focus,
 html.layout-tv body:not(.dashboardDocument) .paper-icon-button-light:focus {
   outline: 3px solid var(--focus-ring) !important;
@@ -1771,6 +1945,7 @@ html.layout-tv body:not(.dashboardDocument) .paper-icon-button-light:focus {
 }
 
 html.layout-tv body:not(.dashboardDocument) .listItem:focus,
+html.layout-tv body:not(.dashboardDocument) .actionSheetMenuItem:focus,
 html.layout-tv body:not(.dashboardDocument) .guide-channelHeaderCell:focus,
 html.layout-tv body:not(.dashboardDocument) .programCell:focus {
   background-color: rgba(var(--primary-rgb), 0.34) !important;
@@ -1784,9 +1959,11 @@ html.layout-tv body:not(.dashboardDocument) .programCell:focus {
   body:not(.dashboardDocument) .MuiButton-root,
   body:not(.dashboardDocument) .emby-tab-button,
   body:not(.dashboardDocument) .listItem,
+  body:not(.dashboardDocument) .actionSheetMenuItem,
   body:not(.dashboardDocument) .skip-button,
   body:not(.dashboardDocument) .programCell,
   body:not(.dashboardDocument) .lyricsLine,
+  body:not(.dashboardDocument) .headerUserButtonRound,
   body:not(.dashboardDocument) a.button-link {
     transition-duration: 0.01ms !important;
   }
@@ -1806,7 +1983,7 @@ html.layout-tv body:not(.dashboardDocument) .programCell:focus {
   body:not(.dashboardDocument) .cardImageContainer,
   body:not(.dashboardDocument) .emby-input,
   body:not(.dashboardDocument) .MuiAppBar-root.MuiAppBar-root {
-    border-color: rgba(242, 208, 255, 0.58) !important;
+    border-color: rgba(255, 255, 255, 0.58) !important;
   }
 }
 
