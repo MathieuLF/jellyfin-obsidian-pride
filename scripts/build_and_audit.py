@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Jellyfin Obsidian Pride — Static Audit, WCAG Validator & Safe CSS Minifier.
+Jellyfin Obsidian Pride - CSS audit, WCAG contrast check, and minifier.
 Zero external dependencies (Python 3.9+ stdlib only).
 
 Usage:
@@ -18,7 +18,7 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THEME_CSS = ROOT / "theme.css"
 THEME_MIN_CSS = ROOT / "theme.min.css"
-MIN_HEADER = "/* Jellyfin Obsidian Pride (MIT) — https://github.com/MathieuLF/jellyfin-obsidian-pride */\n"
+MIN_HEADER = "/* Jellyfin Obsidian Pride (MIT) - https://github.com/MathieuLF/jellyfin-obsidian-pride */\n"
 
 
 def strip_comments(css: str) -> str:

@@ -1,15 +1,14 @@
 /* ==========================================================================
-   JELLYFIN OBSIDIAN PRIDE — Cinema-Grade LGBT+ Dark Theme for Jellyfin 12
+   Jellyfin Obsidian Pride - Dark OLED theme for Jellyfin 12
    Author : MathieuLF (https://github.com/MathieuLF/jellyfin-obsidian-pride)
    License: MIT
-   Design Philosophy:
-     1. Obsidian Velvet Surfaces (OLED black, HDR cinema contrast, WCAG AA+/AAA)
-     2. Vibrant, balanced Progress Pride / Queer Cinema spectrum accents
-     3. 0 external dependencies (100% self-hosted & offline friendly)
-     4. 0 :has() selectors & 0 universal * performance traps (60fps on 20k+ libs)
-     5. True cross-device compatibility: Desktop, Mobile WebView, JMP & Smart TV
-        (LG webOS / Samsung Tizen safe: RGB channel tokens, physical fallbacks,
-        isolated :focus-visible rules, no color-mix() or bare inset)
+
+   Notes:
+     - Self-hosted / offline safe (no external @import or remote fonts)
+     - Avoids :has() and universal * selectors for large libraries and TVs
+     - Compatible with desktop, mobile WebViews, JMP, LG webOS & Samsung Tizen
+       (RGB channel tokens instead of color-mix(), physical fallbacks,
+       isolated :focus-visible rules, no bare inset shorthand)
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -182,8 +181,10 @@ body:not(.dashboardDocument) {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Fallback inside var() keeps selection visible on WebViews where ::selection
+   does not inherit custom properties (Chromium < 118, Safari < 17.4, TVs) */
 body:not(.dashboardDocument) ::selection {
-  background-color: rgba(var(--primary-rgb), 0.38);
+  background-color: rgba(var(--primary-rgb, 183, 124, 255), 0.38);
   color: #ffffff;
 }
 
@@ -736,13 +737,12 @@ body:not(.dashboardDocument) .alphaPickerButton-tv:focus {
   color: #ffffff !important;
 }
 
-/* Search bar & suggestions */
+/* Search bar & suggestions (preserve Jellyfin's native icon padding) */
 body:not(.dashboardDocument) .searchfields-txtSearch {
   background-color: var(--bg-input) !important;
   border: 1.5px solid var(--border-strong) !important;
   border-radius: 14px !important;
   color: var(--text-primary) !important;
-  padding: 0.72em 1em !important;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
 }
 
@@ -1678,7 +1678,7 @@ body:not(.dashboardDocument) .MuiSwitch-switchBase.Mui-checked {
 }
 
 body:not(.dashboardDocument) .MuiSwitch-switchBase.Mui-checked + .MuiSwitch-track {
-  background-color: rgba(var(--primary-rgb), 0.55) !important;
+  background-color: var(--accent-main) !important;
 }
 
 /* MUI Chips, Skeletons, Alerts & Progress (Jellyfin 12 React views) */
@@ -1687,7 +1687,7 @@ body:not(.dashboardDocument) .MuiChip-root {
   font-weight: 600;
 }
 
-body:not(.dashboardDocument) .MuiChip-filled:not(.MuiChip-colorPrimary):not(.MuiChip-colorSecondary):not(.MuiChip-colorError) {
+body:not(.dashboardDocument) .MuiChip-filled.MuiChip-colorDefault {
   background-color: var(--bg-elevated);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
@@ -1732,9 +1732,13 @@ body:not(.dashboardDocument) .actionSheetScroller {
   -webkit-backdrop-filter: none !important;
 }
 
+body:not(.dashboardDocument) .actionSheetScroller {
+  padding: 6px;
+}
+
 body:not(.dashboardDocument) .actionSheetMenuItem {
   border-radius: 10px !important;
-  margin: 2px 6px;
+  margin: 2px 0;
   min-height: 44px;
   transition: background-color 130ms ease, color 130ms ease;
 }
