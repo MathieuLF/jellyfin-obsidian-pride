@@ -2,6 +2,18 @@
 
 All notable changes to Jellyfin Obsidian Pride are listed here.
 
+## [2.2.1] - 2026-11-29
+
+### Fixed
+- Guarded `#itemDetailPage` containers (`.trackSelections`, `.selectContainer`, `.itemExternalLinks`, `.itemGenres`, `.itemTags`) with `:not(.hide)` and added a `#itemDetailPage .hide` failsafe so hidden empty track pickers no longer appear on Series, People, or single-version Movie pages.
+- Forced `opacity: 1` and full `--text-primary` contrast on disabled video spec selects (`select.detailTrackSelect[disabled]`).
+- Aligned `.overview-controls` / `.overview-expand` ("Show more") to the `74ch` synopsis column instead of the far right edge of wide screens.
+- Replaced flex `gap` on `.itemTags`, `.itemGenres`, and `.itemExternalLinks` with direct pill margins and added localized `--label-tags` (`Tags:` / `Tags :` / `Etiquetas:` / `Tag:`) so Jellyfin's 0px text separators no longer shift pills right or double spacing.
+- Positioned `.detailLogo` below the floating app bar (`top: max(76px, 8vh)`) with `background-size: contain` to prevent top clipping.
+- Fixed asymmetric row dividers inside `.trackSelections` (`gap: 0` + equal `6px` padding + sibling `border-top` so dividers are centered 6px/6px and never leave a trailing line when Subtitles is `.hide`).
+- Scoped `.card:focus-within .cardOverlayContainer` to fine-pointer desktop devices to prevent sticky overlays on touch WebViews, and added RTL alignment for `.detailLogo`.
+- Added an automated CI check in `scripts/build_and_audit.py` preventing `display: !important` rules on `#itemDetailPage` containers without `:not(.hide)`.
+
 ## [2.2.0] - 2026-11-29
 
 ### Changed

@@ -337,6 +337,19 @@ def audit_file(path: pathlib.Path, is_main: bool, errors: list[str]) -> dict[str
     if leaked_chrome:
         errors.append(f"{rel}: hardcoded purple chrome colors leaked outside :root: {', '.join(sorted(set(leaked_chrome)))}")
 
+    # 9. Guard against display: !important on #itemDetailPage containers without :not(.hide)
+    for match in re.finditer(r"([^{};]+)\{([^}]+)\}", clean):
+        sel_block = match.group(1).strip()
+        body_block = match.group(2)
+        if "#itemDetailPage" not in sel_block:
+            continue
+        if re.search(r"display\s*:\s*(?!none\b)[^\s;][^;]*!important", body_block):
+            for part in sel_block.split(","):
+                p = part.strip()
+                if re.search(r"\.(trackSelections|selectContainer|detailLogo|itemExternalLinks|itemGenres|itemTags|overview-controls)\b", p):
+                    if ":not(.hide)" not in p and " a" not in p:
+                        errors.append(f"{rel}: display:!important without :not(.hide) would override Jellyfin .hide: {p}")
+
     stats["custom_tokens"] = len(custom_tokens)
     stats["jf_tokens"] = len(token_values) - len(custom_tokens)
     return stats
