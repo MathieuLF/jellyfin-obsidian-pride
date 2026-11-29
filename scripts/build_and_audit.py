@@ -18,7 +18,17 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 THEME_CSS = ROOT / "theme.css"
 THEME_MIN_CSS = ROOT / "theme.min.css"
-MIN_HEADER = "/* Jellyfin Obsidian Pride (MIT) - https://github.com/MathieuLF/jellyfin-obsidian-pride */\n"
+CHANGELOG_MD = ROOT / "CHANGELOG.md"
+METADATA_TOKENS = {"--obsidian-pride-version"}
+
+
+def extract_theme_version(css: str) -> str | None:
+    m = re.search(r"^\s*Version:\s*([0-9]+\.[0-9]+\.[0-9]+)\s*$", css, re.MULTILINE)
+    return m.group(1) if m else None
+
+
+def min_header(version: str) -> str:
+    return f"/* Jellyfin Obsidian Pride v{version} (MIT) - https://github.com/MathieuLF/jellyfin-obsidian-pride */\n"
 
 
 def strip_comments(css: str) -> str:
@@ -53,7 +63,7 @@ def strip_comments(css: str) -> str:
     return "".join(out)
 
 
-def minify_css(css: str) -> str:
+def minify_css(css: str, version: str) -> str:
     """Safe, string-aware CSS minifier preserving calc() operators and var() spacing."""
     no_comments = strip_comments(css)
     tokens: list[tuple[str, str]] = []
@@ -112,7 +122,7 @@ def minify_css(css: str) -> str:
         out.append(s)
 
     result = "".join(out).strip()
-    return MIN_HEADER + result + "\n"
+    return min_header(version) + result + "\n"
 
 
 def rel_luminance(hex_color: str) -> float:
@@ -239,10 +249,22 @@ def audit_file(path: pathlib.Path, is_main: bool, errors: list[str]) -> dict[str
     token_values = dict(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);", root_body))
     custom_tokens = [k for k in token_values if not k.startswith("--jf-")]
     unused = [
-        k for k in custom_tokens if not re.search(r"var\(\s*" + re.escape(k) + r"[\s,\)]", clean)
+        k
+        for k in custom_tokens
+        if k not in METADATA_TOKENS and not re.search(r"var\(\s*" + re.escape(k) + r"[\s,\)]", clean)
     ]
     if unused:
         errors.append(f"{rel}: unused custom properties in :root: {', '.join(unused)}")
+
+    # 4b. Verify header Version matches --obsidian-pride-version
+    header_version = extract_theme_version(css)
+    token_version = token_values.get("--obsidian-pride-version", "").strip().strip('"').strip("'")
+    if not header_version:
+        errors.append(f"{rel}: missing 'Version: X.Y.Z' line in header comment")
+    elif token_version != header_version:
+        errors.append(
+            f"{rel}: --obsidian-pride-version ({token_version!r}) does not match header Version ({header_version!r})"
+        )
 
     # 5. Verify key Jellyfin native tokens are linked via var()
     expected_links = {
@@ -330,6 +352,8 @@ def main() -> int:
     args = parser.parse_args()
 
     errors: list[str] = []
+    theme_raw = THEME_CSS.read_text(encoding="utf-8")
+    version = extract_theme_version(theme_raw) or "0.0.0"
     main_stats = audit_file(THEME_CSS, is_main=True, errors=errors)
 
     extra_files = sorted(
@@ -337,8 +361,17 @@ def main() -> int:
     )
     for f in extra_files:
         audit_file(f, is_main=False, errors=errors)
+        first_lines = "\n".join(f.read_text(encoding="utf-8").splitlines()[:5])
+        if f"v{version}" not in first_lines:
+            errors.append(f"{f.relative_to(ROOT).as_posix()}: header missing matching version v{version}")
 
-    minified = minify_css(THEME_CSS.read_text(encoding="utf-8"))
+    if CHANGELOG_MD.exists():
+        ch_match = re.search(r"^##\s*\[([0-9]+\.[0-9]+\.[0-9]+)\]", CHANGELOG_MD.read_text(encoding="utf-8"), re.MULTILINE)
+        if not ch_match or ch_match.group(1) != version:
+            found = ch_match.group(1) if ch_match else "none"
+            errors.append(f"CHANGELOG.md: latest version [{found}] does not match theme.css Version {version}")
+
+    minified = minify_css(theme_raw, version)
     check_brace_balance(minified, "theme.min.css (generated)", errors)
     if ":not (" in minified:
         errors.append("theme.min.css: invalid ':not (' pseudo-class spacing detected")
@@ -356,7 +389,7 @@ def main() -> int:
     min_bytes = len(minified.encode("utf-8"))
     reduction = (1 - min_bytes / main_stats["bytes"]) * 100
 
-    print("=== Jellyfin Obsidian Pride Audit ===")
+    print(f"=== Jellyfin Obsidian Pride v{version} Audit ===")
     print(f"theme.css     : {main_stats['bytes']:,} bytes ({main_stats['lines']} lines, {main_stats['important']} !important)")
     print(f"theme.min.css : {min_bytes:,} bytes (-{reduction:.1f}%)")
     print(f"Tokens        : {main_stats.get('custom_tokens', 0)} custom + {main_stats.get('jf_tokens', 0)} native --jf-* (0 unused)")

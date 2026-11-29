@@ -18,6 +18,7 @@ All notable changes to Jellyfin Obsidian Pride are listed here.
 - Styled Jellyfin 12 MUI components (`.MuiSkeleton-root`, `.MuiChip-filled.MuiChip-colorDefault`, `.MuiSwitch-switchBase`, `.MuiTabs-indicator`, `.MuiLinearProgress-root`, `.MuiCircularProgress-root`, `.MuiAlert-root`).
 - Added top-weighted portrait framing (`center 20%`) for cast cards (`.personCard`, `#castCollapsible`), rounded episode thumbnails (`#childrenContent .listItemImage-large`), avatar ring (`.headerUserButtonRound`), and `::selection` highlight with legacy fallback.
 - Added compact landscape phone rules for the video OSD (`@media (max-height: 500px) and (orientation: landscape)`).
+- Added synced `v2.2.0` version headers across `theme.css`, `theme.min.css`, `presets/*.css`, and `addons/*.css`, plus `--obsidian-pride-version: "2.2.0"` in `:root` (verified in CI against `CHANGELOG.md`).
 - Extended `scripts/build_and_audit.py` to check WCAG AA contrast on `--badge-count-gradient`, `--pride-cta`, and `--pride-cta-hover` stops across `theme.css` and all presets, and to catch hardcoded purple chrome values outside `:root`.
 
 ## [2.1.0] - 2026-11-28

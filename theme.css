@@ -1,5 +1,6 @@
 /* ==========================================================================
    Jellyfin Obsidian Pride - Dark OLED theme for Jellyfin 12
+   Version: 2.2.0
    Author : MathieuLF (https://github.com/MathieuLF/jellyfin-obsidian-pride)
    License: MIT
 
@@ -16,6 +17,8 @@
    -------------------------------------------------------------------------- */
 :root,
 :root[data-theme] {
+  --obsidian-pride-version: "2.2.0";
+
   /* Obsidian dark velvet surfaces & TV-safe translucent surface channels */
   --bg-void: #070811;
   --bg-surface: #101324;
