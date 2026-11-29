@@ -5,6 +5,7 @@
 **A sleek, high-performance OLED dark theme with Progress Pride cinema accents for Jellyfin 12.**
 
 [![Jellyfin 12 Compatible](https://img.shields.io/badge/Jellyfin-12.x%20Ready-00a4dc?style=for-the-badge&logo=jellyfin&logoColor=white)](https://jellyfin.org)
+[![CSS Audit CI](https://img.shields.io/github/actions/workflow/status/MathieuLF/jellyfin-obsidian-pride/ci.yml?branch=main&label=CSS%20%26%20WCAG%20CI&style=for-the-badge)](https://github.com/MathieuLF/jellyfin-obsidian-pride/actions/workflows/ci.yml)
 [![Performance 60fps](https://img.shields.io/badge/Performance-60%20fps%20No--Jank-success?style=for-the-badge)](https://github.com/MathieuLF/jellyfin-obsidian-pride)
 [![License: MIT](https://img.shields.io/badge/License-MIT-purple?style=for-the-badge)](LICENSE)
 [![Zero External Dependencies](https://img.shields.io/badge/Privacy-100%25%20Offline%20Safe-blueviolet?style=for-the-badge)](#features)
@@ -31,9 +32,9 @@
   - **Desktop & Jellyfin Media Player**: Configurable library showcase (`--library-columns`), subtle fine-pointer hover lifts, and clean alignment.
   - **Smart TV Apps (LG webOS, Samsung Tizen, Android TV, HTPC)**: High-visibility D-pad focus rings (`3.5px` + glowing halo) and strict legacy-WebView compatibility (isolated `:focus-visible`, physical fallbacks for `max()`/layout, RGB channel tokens with zero `color-mix()`).
 - **🎬 Full Jellyfin 12 UI Coverage**:
-  - **Cinema Detail View (`#itemDetailPage`)**: Clean `32.45vw` desktop alignment, `.hide`-safe ClearLogo & disabled-track handling, uniform `36px` tech specs panel, localized external link pill badges (**TMDB**, **IMDb**, **Trakt**, **TheTVDB**).
-  - **Video Player OSD**: Transparent shell protection, tactile Pride scrubber, Trickplay thumbnails, Skip Intro / Media Segments, Up Next, and crisp subtitle legibility.
-  - **Live TV / EPG, Music & SyncPlay**: Themed EPG guide with current-time indicator, Now Playing bar, synchronized lyrics highlights, and SyncPlay status accents.
+  - **Cinema Detail View (`#itemDetailPage`)**: Clean `32.45vw` desktop alignment, `.hide`-safe ClearLogo & disabled-track handling, 3-line desktop title wrapping, portrait-friendly cast framing, uniform `36px` tech specs panel, localized external link pill badges (**TMDB**, **IMDb**, **Trakt**, **TheTVDB**).
+  - **Video Player OSD & Landscape Mobile**: Transparent shell protection, tactile Pride scrubber, Trickplay thumbnails, Skip Intro / Media Segments, Up Next, themed audio/subtitle action sheets, compact landscape phone OSD, and crisp subtitle legibility.
+  - **Search, Live TV / EPG, Music, SyncPlay & MUI 12**: Styled search bar & suggestions, EPG guide with current-time indicator, Now Playing bar, synchronized lyrics highlights, SyncPlay status, and dark obsidian MUI Skeletons, Chips, Switches, Tabs & Progress bars.
 
 ---
 

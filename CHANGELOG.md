@@ -2,6 +2,24 @@
 
 All notable changes to **Jellyfin Obsidian Pride** are documented in this file.
 
+## [2.2.0] — 2026-11-29
+
+### Fixed & Improved
+- **End-to-end preset coherence**: Tokenized all remaining hardcoded purple chrome (`--surface-r/g/b`, `--surface-rgb`, `--header-gradient`, `--header-glass-gradient`, `--classic-header-gradient`, `--drawer-gradient`, `--dialog-gradient`, `--skip-gradient`, `--badge-count-gradient`, `--toast-bg`, `--cta-glow`) and updated all 5 presets (`trans`, `bi`, `lesbian`, `nonbinary`, `oled-pure`) so headers, drawers, dialogs, toasts, panels, borders, and glows fully match each preset — including true neutral OLED chrome in `oled-pure.css`.
+- **Extended Jellyfin 12 UI polish**:
+  - Styled Search bar & suggestions (`.searchfields-txtSearch`, `.searchSuggestionsList`).
+  - Styled Action Sheet menus (`.actionSheetMenuItem`) for playback audio/subtitle/quality menus and context sheets, plus `.osdTitle` and `.osdPoster-img`.
+  - Styled modern Jellyfin 12 MUI React components: `.MuiSkeleton-root`, `.MuiChip-root`, `.MuiSwitch-root`, `.MuiTabs-indicator`, `.MuiLinearProgress-root`, `.MuiCircularProgress-root`, and `.MuiAlert-root`.
+  - Added portrait-aware top framing (`center 20%`) on cast cards (`.personCard`, `#castCollapsible`), rounded episode thumbnails (`#childrenContent .listItemImage-large`), avatar ring (`.headerUserButtonRound`), and themed `::selection`.
+- **Cross-device ergonomics**:
+  - Added compact mobile landscape video OSD rules (`@media (max-height: 500px) and (orientation: landscape)`).
+  - Increased desktop `#itemDetailPage .itemName` clamp from 2 to 3 lines to prevent cutting long movie/episode titles.
+  - Added `min-width: 180px` safeguard on `CollectionFolder` cards so setting `--library-columns: 4` or `5` never crushes cards on portrait tablets.
+  - Added subtle dark top hairline on `.itemProgressBar` to maintain visibility over bright-bottomed thumbnails.
+- **Stricter automated audit & leaner repo**:
+  - Extended `scripts/build_and_audit.py` to enforce WCAG AA contrast on gradient stops (`--badge-count-gradient`, `--pride-cta`) across the main theme and every preset, and to block hardcoded purple chrome leaks outside `:root`.
+  - Removed redundant 1.99 MB `assets/preview.png` (replaced by 254 KB `assets/preview.webp`) and added the CI status badge to `README.md`.
+
 ## [2.1.0] — 2026-11-28
 
 ### Fixed (Cross-Device Jellyfin App & Smart TV WebView Compatibility)

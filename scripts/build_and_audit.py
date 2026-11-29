@@ -207,7 +207,7 @@ def audit_file(path: pathlib.Path, is_main: bool, errors: list[str]) -> dict[str
     }
 
     if not is_main:
-        # Check preset WCAG contrast when accent tokens are overridden
+        # Check preset WCAG contrast when accent & badge/CTA gradient tokens are overridden
         preset_tokens = dict(re.findall(r"(--[a-zA-Z0-9_-]+)\s*:\s*([^;]+);", clean))
         acc_main = preset_tokens.get("--accent-main", "").strip()
         if re.fullmatch(r"#[0-9a-fA-F]{6}", acc_main):
@@ -219,6 +219,14 @@ def audit_file(path: pathlib.Path, is_main: bool, errors: list[str]) -> dict[str
             ratio = contrast_ratio("#ffffff", acc_strong)
             if ratio < 4.5:
                 errors.append(f"{rel}: WCAG fail for white text on --accent-strong ({acc_strong}): {ratio:.2f}:1 < 4.5:1")
+        for grad_tok in ("--badge-count-gradient", "--pride-cta", "--pride-cta-hover"):
+            grad_val = preset_tokens.get(grad_tok, "")
+            for hx in re.findall(r"#[0-9a-fA-F]{6}", grad_val):
+                ratio = contrast_ratio("#ffffff", hx)
+                if ratio < 4.5:
+                    errors.append(
+                        f"{rel}: WCAG fail for white text on {grad_tok} stop {hx}: {ratio:.2f}:1 < 4.5:1"
+                    )
         return stats
 
     # 4. Main theme: zero unused custom properties in :root
@@ -286,6 +294,26 @@ def audit_file(path: pathlib.Path, is_main: bool, errors: list[str]) -> dict[str
         ratio = contrast_ratio(fg, bg)
         if ratio < min_ratio:
             errors.append(f"{rel}: WCAG fail for {desc}: {ratio:.2f}:1 < {min_ratio:.1f}:1 ({fg} on {bg})")
+
+    # 7. Check white-text gradient stops (--badge-count-gradient, --pride-cta, --pride-cta-hover) meet WCAG AA
+    for grad_tok in ("--badge-count-gradient", "--pride-cta", "--pride-cta-hover"):
+        grad_val = token_values.get(grad_tok, "")
+        for hx in re.findall(r"#[0-9a-fA-F]{6}", grad_val):
+            ratio = contrast_ratio("#ffffff", hx)
+            if ratio < 4.5:
+                errors.append(
+                    f"{rel}: WCAG fail for white text on {grad_tok} stop {hx}: {ratio:.2f}:1 < 4.5:1"
+                )
+
+    # 8. Ensure no hardcoded purple chrome leaks outside :root (breaks OLED/Trans/Lesbian presets)
+    after_root = clean[root_match.end() :]
+    leaked_chrome = re.findall(
+        r"(?:#(?:1b1734|1d1c3a|24193f|231a40|db2777)\b|rgba\(\s*(?:46,\s*25|42,\s*22|38,\s*24|214,\s*184|226,\s*188|206,\s*174|196,\s*168|182,\s*48|186,\s*48|206,\s*58))",
+        after_root,
+        re.IGNORECASE,
+    )
+    if leaked_chrome:
+        errors.append(f"{rel}: hardcoded purple chrome colors leaked outside :root: {', '.join(sorted(set(leaked_chrome)))}")
 
     stats["custom_tokens"] = len(custom_tokens)
     stats["jf_tokens"] = len(token_values) - len(custom_tokens)
